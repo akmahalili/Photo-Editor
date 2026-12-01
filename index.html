@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="description" content="Kanvas: a free, private photo editor in your browser, with layers, retouching, colour grading and AI tools.">
+<meta name="theme-color" content="#141517">
+<title>Kanvas — Photo Editor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231a1b1e%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23e8322b%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Bebas+Neue&family=Oswald:wght@400;700&family=Anton&family=Lobster&family=Pacifico&family=Dancing+Script:wght@400;700&family=Caveat:wght@400;700&family=Permanent+Marker&family=Roboto+Slab:wght@400;700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app" class="app">
+  <header class="topbar">
+    <div class="brand" aria-label="Kanvas"><span class="dot"></span><b>Kanvas</b></div>
+    <nav class="menubar" id="menubar" aria-label="Menu"></nav>
+    <div class="top-actions">
+      <button id="btnUndo" class="ib" data-i18n-title="btn.undo"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button id="btnRedo" class="ib" data-i18n-title="btn.redo"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      <button id="btnLang" class="chip lang" data-i18n-title="ui.language">BM</button>
+      <button id="btnMenu" class="ib mobile-only" data-i18n-title="btn.menu"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button id="btnExport" class="btn primary"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n="btn.export">Export</span></button>
+    </div>
+  </header>
+
+  <div class="optionsbar" id="optionsbar" role="toolbar"></div>
+
+  <main class="main">
+    <aside class="toolbar" id="toolbar" aria-label="Tools"></aside>
+
+    <section class="stage" id="stage">
+      <canvas id="view" tabindex="0" aria-label="Image canvas"></canvas>
+
+      <div class="zoomctl">
+        <button id="zoomOut" class="ib sm" aria-label="Zoom out"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+        <button id="zoomVal" class="zv" data-i18n-title="ui.zoomFit">100%</button>
+        <button id="zoomIn" class="ib sm" aria-label="Zoom in"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+
+      <div id="welcome" class="welcome">
+        <div class="w-inner">
+          <div class="w-copy">
+            <p class="w-kicker"><span class="dot"></span><span data-i18n="app.tagline">Photo editor</span></p>
+            <h1 data-i18n="w.title">Edit photos like a pro. Right in your browser.</h1>
+            <p class="w-sub" data-i18n="w.sub">Layers, selections, retouching, colour grading and AI tools.</p>
+            <div class="w-actions">
+              <button id="wOpen" class="w-card primary">
+                <svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+                <span><b data-i18n="w.open">Open a photo</b><small data-i18n="w.openD">JPG, PNG, WebP… or drop it anywhere</small></span>
+              </button>
+              <button id="wNew" class="w-card">
+                <svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg>
+                <span><b data-i18n="w.new">New canvas</b><small data-i18n="w.newD">Instagram, Story, A4, poster…</small></span>
+              </button>
+              <button id="wAI" class="w-card">
+                <svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+                <span><b data-i18n="w.ai">Create with AI</b><small data-i18n="w.aiD">Turn words into an image</small></span>
+              </button>
+              <button id="wSample" class="w-card">
+                <svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+                <span><b data-i18n="w.sample">Try a sample</b><small data-i18n="w.sampleD">Play with a sunset photo</small></span>
+              </button>
+            </div>
+            <p class="w-tip" data-i18n="w.tip">Tip: paste an image with Ctrl+V.</p>
+          </div>
+          <figure class="w-pic" aria-hidden="true">
+            <canvas id="wPic" width="800" height="534"></canvas>
+            <span class="crn tl"></span><span class="crn tr"></span><span class="crn bl"></span><span class="crn br"></span>
+            <div class="w-chip c1"><span class="sw-dot" style="background:#ffc27a"></span><span data-i18n="look.golden">Golden hour</span></div>
+            <div class="w-chip c2">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+              <i style="--w:72%"></i>
+            </div>
+          </figure>
+        </div>
+        <div class="dropmsg" data-i18n="w.drop">Drop images to open them</div>
+      </div>
+    </section>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sheet-head mobile-only"><span class="grab"></span><b id="sheetTitle"></b><button id="sheetClose" class="ib sm" aria-label="Close"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="panel-body" id="panelBody"></div>
+      <div class="layers-dock" id="layersDock"></div>
+    </aside>
+  </main>
+
+  <nav class="mobilebar mobile-only" id="mobileTabs" aria-label="Panels"></nav>
+
+  <footer class="statusbar">
+    <span id="stSize"></span><span id="stPos"></span><span id="stLayer"></span>
+    <span class="grow"></span><span class="muted">Kanvas</span>
+  </footer>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="busy"><div class="busy-card"><div class="spin"></div><span id="busyLabel"></span></div></div>
+<div id="dialogs"></div>
+
+<script src="js/config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/core.js"></script>
+<script src="js/view.js"></script>
+<script src="js/adjust.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
